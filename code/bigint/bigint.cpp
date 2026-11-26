@@ -376,4 +376,32 @@ BigInt BigInt::operator%(const BigInt& other) const
     return r;
 }
 
+BigInt BigInt::square() const
+{
+    return (*this) * (*this);
+}
+
+BigInt BigInt::power(const BigInt& exp) const
+{
+    BigInt result(1);
+    int bits = exp.bitLength();
+
+    for (int i = bits - 1; i >= 0; --i)
+    {
+        uint32_t bit = (exp.words[i / 32] >> (i % 32)) & 1;
+
+        if (bit == 1)
+        {
+            result = result * (*this);
+        }
+
+        if (i > 0)
+        {
+            result = result * result;
+        }
+    }
+
+    return result;
+}
+
 

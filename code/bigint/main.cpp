@@ -58,5 +58,14 @@ int main()
     cout << "G / H = " << (g / h) << "\n";
     cout << "G % H = " << (g % h) << "\n";
 
+    BigInt m("15");
+    BigInt n("5");
+
+    cout << "\nPower:\n";
+    cout << "M = " << m << "\n";
+    cout << "N = " << n << "\n";
+    cout << "M^2 = " << m.square() << "\n";
+    cout << "M^N = " << m.power(n) << "\n";
+
     return 0;
 }

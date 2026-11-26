@@ -42,5 +42,8 @@ public:
     BigInt operator/(const BigInt& other) const;
     BigInt operator%(const BigInt& other) const;
 
+    BigInt square() const;
+    BigInt power(const BigInt& exp) const;
+
     friend ostream& operator<<(ostream& os, const BigInt& num);
 };
