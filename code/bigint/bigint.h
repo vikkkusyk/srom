@@ -45,5 +45,8 @@ public:
     BigInt square() const;
     BigInt power(const BigInt& exp) const;
 
+    string toBinary() const;
+    string toDecimal() const;
+
     friend ostream& operator<<(ostream& os, const BigInt& num);
 };

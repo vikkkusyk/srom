@@ -404,4 +404,52 @@ BigInt BigInt::power(const BigInt& exp) const
     return result;
 }
 
+string BigInt::toBinary() const
+{
+    int len = bitLength();
+
+    if (len == 0)
+    {
+        return "0";
+    }
+
+    string result = "";
+
+    for (int i = len - 1; i >= 0; --i)
+    {
+        uint32_t bit = (words[i / 32] >> (i % 32)) & 1;
+        result += (bit == 1 ? '1' : '0');
+    }
+
+    return result;
+}
+
+string BigInt::toDecimal() const
+{
+    if (*this == BigInt(0))
+    {
+        return "0";
+    }
+
+    BigInt temp = *this;
+    BigInt ten("A");
+
+    string result = "";
+
+    while (temp > BigInt(0))
+    {
+        BigInt rem = temp % ten;
+
+        result += char('0' + rem.words[0]);
+
+        temp = temp / ten;
+    }
+
+    reverse(result.begin(), result.end());
+
+    return result;
+}
+
+
+
 

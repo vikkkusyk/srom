@@ -67,5 +67,12 @@ int main()
     cout << "M^2 = " << m.square() << "\n";
     cout << "M^N = " << m.power(n) << "\n";
 
+    BigInt p("BDE");
+
+    cout << "\nConversion:\n";
+    cout << "P = " << p << "\n";
+    cout << "Binary = " << p.toBinary() << "\n";
+    cout << "Decimal = " << p.toDecimal() << "\n";
+
     return 0;
 }
