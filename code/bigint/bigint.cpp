@@ -314,5 +314,66 @@ BigInt BigInt::operator*(const BigInt& other) const
     return result;
 }
 
+BigInt BigInt::operator/(const BigInt& other) const
+{
+    if (other == BigInt(0))
+    {
+        throw invalid_argument("Error: division by zero");
+    }
+
+    BigInt q;
+    BigInt r = *this;
+
+    int k = other.bitLength();
+
+    while (r >= other)
+    {
+        int t = r.bitLength();
+
+        BigInt c = other.shiftBitsHigh(t - k);
+
+        if (r < c)
+        {
+            t = t - 1;
+            c = other.shiftBitsHigh(t - k);
+        }
+
+        r = r - c;
+
+        BigInt powerOfTwo(1);
+        q = q + powerOfTwo.shiftBitsHigh(t - k);
+    }
+
+    return q;
+}
+
+BigInt BigInt::operator%(const BigInt& other) const
+{
+    if (other == BigInt(0))
+    {
+        throw invalid_argument("Error: division by zero");
+    }
+
+    BigInt r = *this;
+
+    int k = other.bitLength();
+
+    while (r >= other)
+    {
+        int t = r.bitLength();
+
+        BigInt c = other.shiftBitsHigh(t - k);
+
+        if (r < c)
+        {
+            t = t - 1;
+            c = other.shiftBitsHigh(t - k);
+        }
+
+        r = r - c;
+    }
+
+    return r;
+}
 
 

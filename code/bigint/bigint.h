@@ -39,5 +39,8 @@ public:
     BigInt operator*(uint32_t other) const;
     BigInt operator*(const BigInt& other) const;
 
+    BigInt operator/(const BigInt& other) const;
+    BigInt operator%(const BigInt& other) const;
+
     friend ostream& operator<<(ostream& os, const BigInt& num);
 };

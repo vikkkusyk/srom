@@ -49,5 +49,14 @@ int main()
     cout << "E * 5 = " << (e * 5) << "\n";
     cout << "E * F = " << (e * f) << "\n\n";
 
+    BigInt g("64"); 
+    BigInt h("7");
+
+    cout << "\nDivision:\n";
+    cout << "G = " << g << "\n";
+    cout << "H = " << h << "\n";
+    cout << "G / H = " << (g / h) << "\n";
+    cout << "G % H = " << (g % h) << "\n";
+
     return 0;
 }
