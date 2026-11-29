@@ -49,4 +49,8 @@ public:
     string toDecimal() const;
 
     friend ostream& operator<<(ostream& os, const BigInt& num);
+
+    // lab2
+    BigInt gcd(const BigInt& other) const;
+    BigInt lcm(const BigInt& other) const;
 };

@@ -5,7 +5,7 @@
 using namespace std;
 
 
-void tests()
+/* void tests()
 {
     cout << "\n--- Tests ---\n\n";
 
@@ -133,9 +133,9 @@ void timeMeasure()
 
     BigInt a("BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB");
     BigInt b("33333333333333333333333333333333");
-    BigInt exp("15");
+    BigInt exp("F");
 
-    const int repeat = 10000;
+    const int repeat = 1000;
 
     volatile uint32_t dummy = 0;
 
@@ -149,7 +149,7 @@ void timeMeasure()
 
     auto end = chrono::steady_clock::now();
 
-    long long timeAdd = chrono::duration_cast<chrono::nanoseconds>(end - start).count() / repeat;
+    double timeAdd = chrono::duration_cast<chrono::nanoseconds>(end - start).count() / repeat;
 
 
     start = chrono::steady_clock::now();
@@ -162,7 +162,7 @@ void timeMeasure()
 
     end = chrono::steady_clock::now();
 
-    long long timeSub = chrono::duration_cast<chrono::nanoseconds>(end - start).count() / repeat;
+    double timeSub = chrono::duration_cast<chrono::nanoseconds>(end - start).count() / repeat;
 
 
     start = chrono::steady_clock::now();
@@ -175,7 +175,7 @@ void timeMeasure()
 
     end = chrono::steady_clock::now();
 
-    long long timeMul = chrono::duration_cast<chrono::nanoseconds>(end - start).count() / repeat;
+    double timeMul = chrono::duration_cast<chrono::nanoseconds>(end - start).count() / repeat;
 
 
     start = chrono::steady_clock::now();
@@ -188,7 +188,7 @@ void timeMeasure()
 
     end = chrono::steady_clock::now();
 
-    long long timeSquare = chrono::duration_cast<chrono::nanoseconds>(end - start).count() / repeat;
+    double timeSquare = chrono::duration_cast<chrono::nanoseconds>(end - start).count() / repeat;
 
 
     start = chrono::steady_clock::now();
@@ -201,7 +201,7 @@ void timeMeasure()
 
     end = chrono::steady_clock::now();
 
-    long long timeDiv = chrono::duration_cast<chrono::nanoseconds>(end - start).count() / repeat;
+    double timeDiv = chrono::duration_cast<chrono::nanoseconds>(end - start).count() / repeat;
 
 
     start = chrono::steady_clock::now();
@@ -214,7 +214,7 @@ void timeMeasure()
 
     end = chrono::steady_clock::now();
 
-    long long timeMod = chrono::duration_cast<chrono::nanoseconds>(end - start).count() / repeat;
+    double timeMod = chrono::duration_cast<chrono::nanoseconds>(end - start).count() / repeat;
 
 
     start = chrono::steady_clock::now();
@@ -227,7 +227,7 @@ void timeMeasure()
 
     end = chrono::steady_clock::now();
 
-    long long timePow = chrono::duration_cast<chrono::nanoseconds>(end - start).count() / repeat;
+    double timePow = chrono::duration_cast<chrono::nanoseconds>(end - start).count() / repeat;
 
 
     cout << "\nOperation |  Time\n";
@@ -240,13 +240,16 @@ void timeMeasure()
     cout << "Modulo    | " << timeMod << "\n";
     cout << "Power     | " << timePow << "\n";
     cout << "-----------------------------\n\n";
-}
+}*/
 
 
 int main()
 {
-    tests();
-    timeMeasure();
+    BigInt a("ABCDEF");
+    BigInt b("160718");
+
+    cout << "gcd = " << a.gcd(b) << "\n";
+    cout << "lcm = " << a.lcm(b) << "\n";
 
     return 0;
 }
