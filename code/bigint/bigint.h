@@ -59,4 +59,8 @@ public:
 
     BigInt getBarrettMu() const;
     BigInt barrettReduction(const BigInt& n, const BigInt& mu) const;
+
+    BigInt mulMod(const BigInt& other, const BigInt& n, const BigInt& mu) const;
+    BigInt squareMod(const BigInt& n, const BigInt& mu) const;
+    BigInt powerMod(const BigInt& exp, const BigInt& n, const BigInt& mu) const;
 };

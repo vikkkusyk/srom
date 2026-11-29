@@ -60,7 +60,7 @@ BigInt BigInt::getBarrettMu() const
 {
     if (*this == BigInt(0))
     {
-        throw invalid_argument("Modulus cannot be zero");
+        throw invalid_argument("Mod cannot be zero");
     }
 
     int k = this->bitLength() / 32 + (this->bitLength() % 32 != 0 ? 1 : 0);
@@ -75,7 +75,7 @@ BigInt BigInt::barrettReduction(const BigInt& n, const BigInt& mu) const
 {
     if (n == BigInt(0))
     {
-        throw invalid_argument("Modulus cannot be zero");
+        throw invalid_argument("Mod cannot be zero");
     }
 
     int k = n.bitLength() / 32 + (n.bitLength() % 32 != 0 ? 1 : 0);
@@ -128,6 +128,38 @@ BigInt BigInt::subMod(const BigInt& other, const BigInt& n) const
 
     if (result >= n)
         result = result - n * (result / n);
+
+    return result;
+}
+
+BigInt BigInt::mulMod(const BigInt& other, const BigInt& n, const BigInt& mu) const
+{
+    BigInt product = *this * other;
+
+    return product.barrettReduction(n, mu);
+}
+
+BigInt BigInt::squareMod(const BigInt& n, const BigInt& mu) const
+{
+    BigInt product = this->square();
+
+    return product.barrettReduction(n, mu);
+}
+
+BigInt BigInt::powerMod(const BigInt& exp, const BigInt& n, const BigInt& mu) const
+{
+    BigInt result(1);
+    BigInt base = this->barrettReduction(n, mu);
+
+    string expBin = exp.toBinary();
+
+    for (char bit : expBin)
+    {
+        result = result.squareMod(n, mu);
+
+        if (bit == '1')
+            result = result.mulMod(base, n, mu);
+    }
 
     return result;
 }

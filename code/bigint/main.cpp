@@ -248,13 +248,14 @@ int main()
     BigInt a("AAAAAAAAAAAAAAAAAAA");
     BigInt b("ABCDEFABCDEFABCDEFA");
     BigInt n("1234567891234567891");
+    BigInt mu = n.getBarrettMu();
 
     cout << "gcd = " << a.gcd(b) << "\n";
     cout << "lcm = " << a.lcm(b) << "\n";
     cout << "a+b modn = " << a.addMod(b, n) << "\n";
     cout << "a-b modn = " << a.subMod(b, n) << "\n";
-
-
-
+    cout << "a*b modn = " << a.mulMod(b, n, mu) << "\n";
+    cout << "a^2 modn = " << a.squareMod(n, mu) << "\n";
+    cout << "a^b mod N = " << a.powerMod(b, n, mu) << endl;
     return 0;
 }
