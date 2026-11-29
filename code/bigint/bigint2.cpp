@@ -1,4 +1,5 @@
 #include "BigInt.h"
+#include <stdexcept>
 
 BigInt BigInt::gcd(const BigInt& other) const
 {
@@ -53,4 +54,80 @@ BigInt BigInt::lcm(const BigInt& other) const
     BigInt g = this->gcd(other);
 
     return (*this * other) / g;
+}
+
+BigInt BigInt::getBarrettMu() const
+{
+    if (*this == BigInt(0))
+    {
+        throw invalid_argument("Modulus cannot be zero");
+    }
+
+    int k = this->bitLength() / 32 + (this->bitLength() % 32 != 0 ? 1 : 0);
+
+    BigInt base(1);
+    base = base.shiftBitsHigh(2 * k * 32);
+
+    return base / (*this);
+}
+
+BigInt BigInt::barrettReduction(const BigInt& n, const BigInt& mu) const
+{
+    if (n == BigInt(0))
+    {
+        throw invalid_argument("Modulus cannot be zero");
+    }
+
+    int k = n.bitLength() / 32 + (n.bitLength() % 32 != 0 ? 1 : 0);
+
+    BigInt q = this->shiftBitsLow((k - 1) * 32);
+
+    q = q * mu;
+
+    q = q.shiftBitsLow((k + 1) * 32);
+
+    BigInt r = *this - q * n;
+
+    while (r >= n)
+    {
+        r = r - n;
+    }
+
+    return r;
+}
+
+BigInt BigInt::addMod(const BigInt& other, const BigInt& n) const
+{
+    if (n == BigInt(0))
+        throw invalid_argument("Mod cannot be zero");
+
+    BigInt result = *this + other;
+
+    if (result >= n)
+        result = result - n * (result / n);
+
+    return result;
+}
+
+
+BigInt BigInt::subMod(const BigInt& other, const BigInt& n) const
+{
+    if (n == BigInt(0))
+        throw invalid_argument("Mod cannot be zero");
+
+    BigInt result;
+
+    if (*this >= other)
+    {
+        result = *this - other;
+    }
+    else
+    {
+        result = n - (other - *this);
+    }
+
+    if (result >= n)
+        result = result - n * (result / n);
+
+    return result;
 }

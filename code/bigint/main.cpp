@@ -245,11 +245,16 @@ void timeMeasure()
 
 int main()
 {
-    BigInt a("ABCDEF");
-    BigInt b("160718");
+    BigInt a("AAAAAAAAAAAAAAAAAAA");
+    BigInt b("ABCDEFABCDEFABCDEFA");
+    BigInt n("1234567891234567891");
 
     cout << "gcd = " << a.gcd(b) << "\n";
     cout << "lcm = " << a.lcm(b) << "\n";
+    cout << "a+b modn = " << a.addMod(b, n) << "\n";
+    cout << "a-b modn = " << a.subMod(b, n) << "\n";
+
+
 
     return 0;
 }

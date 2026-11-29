@@ -53,4 +53,10 @@ public:
     // lab2
     BigInt gcd(const BigInt& other) const;
     BigInt lcm(const BigInt& other) const;
+
+    BigInt addMod(const BigInt& other, const BigInt& n) const;
+    BigInt subMod(const BigInt& other, const BigInt& n) const;
+
+    BigInt getBarrettMu() const;
+    BigInt barrettReduction(const BigInt& n, const BigInt& mu) const;
 };
