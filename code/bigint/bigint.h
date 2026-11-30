@@ -63,4 +63,7 @@ public:
     BigInt mulMod(const BigInt& other, const BigInt& n, const BigInt& mu) const;
     BigInt squareMod(const BigInt& n, const BigInt& mu) const;
     BigInt powerMod(const BigInt& exp, const BigInt& n, const BigInt& mu) const;
+
+    int jacobi(const BigInt& n) const;
+    bool solovayStrassen(int k) const;
 };

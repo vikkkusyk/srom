@@ -257,5 +257,20 @@ int main()
     cout << "a*b modn = " << a.mulMod(b, n, mu) << "\n";
     cout << "a^2 modn = " << a.squareMod(n, mu) << "\n";
     cout << "a^b mod N = " << a.powerMod(b, n, mu) << endl;
+
+    cout << "\nSOLOVAY-STRASSEN TEST\n";
+
+    BigInt n1(89);
+    BigInt n2(137);
+    BigInt n3(5608);
+    BigInt n4(524287);
+
+    int k = 10;
+
+    cout << "89: " << (n1.solovayStrassen(k) ? "Probably prime" : "Composite") << endl;
+    cout << "137: " << (n2.solovayStrassen(k) ? "Probably prime" : "Composite") << endl;
+    cout << "5608: " << (n3.solovayStrassen(k) ? "Probably prime" : "Composite") << endl;
+    cout << "524287: "<< (n4.solovayStrassen(k) ? "Probably prime" : "Composite") << endl;
+
     return 0;
 }

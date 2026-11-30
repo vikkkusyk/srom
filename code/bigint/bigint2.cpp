@@ -1,5 +1,6 @@
 #include "BigInt.h"
 #include <stdexcept>
+#include <random>
 
 BigInt BigInt::gcd(const BigInt& other) const
 {
@@ -162,4 +163,111 @@ BigInt BigInt::powerMod(const BigInt& exp, const BigInt& n, const BigInt& mu) co
     }
 
     return result;
+}
+
+int BigInt::jacobi(const BigInt& n) const
+{
+    if (n == BigInt(0) || (n.words[0] & 1) == 0)
+        throw invalid_argument("Jacobi denominator must be positive and odd");
+
+    BigInt a = *this % n;
+    BigInt b = n;
+
+    int result = 1;
+
+    while (a != BigInt(0))
+    {
+        while ((a.words[0] & 1) == 0)
+        {
+            a = a.shiftBitsLow(1);
+
+            uint32_t r = b.words[0] & 7;
+
+            if (r == 3 || r == 5)
+                result = -result;
+        }
+
+        BigInt temp = a;
+        a = b;
+        b = temp;
+
+        if ((a.words[0] & 3) == 3 && (b.words[0] & 3) == 3)
+        {
+            result = -result;
+        }
+
+        a = a % b;
+    }
+
+    if (b == BigInt(1))
+        return result;
+
+    return 0;
+}
+
+bool BigInt::solovayStrassen(int k) const
+{
+    BigInt n = *this;
+
+    if (k <= 0)
+        throw invalid_argument("k must be positive");
+
+    if (n < BigInt(2))
+        return false;
+
+    if (n == BigInt(2) || n == BigInt(3))
+        return true;
+
+    if ((n.words[0] & 1) == 0)
+        return false;
+
+    BigInt exp = (n - BigInt(1)) / BigInt(2);
+    BigInt mu = n.getBarrettMu();
+
+    BigInt range = n - BigInt(3);
+
+    static mt19937_64 generator(random_device{}());
+
+    for (int i = 0; i < k; i++)
+    {
+        BigInt a;
+
+        int bits = range.bitLength();
+        int wordCount = (bits + 31) / 32;
+        int topBits = bits % 32;
+
+        do
+        {
+            for (int j = 0; j < wordCount; j++)
+                a.words[j] = static_cast<uint32_t>(generator());
+
+            if (topBits != 0)
+                a.words[wordCount - 1] &= (uint32_t(1) << topBits) - 1;
+
+        } while (a >= range);
+
+        a = a + BigInt(2);
+
+        if (a.gcd(n) != BigInt(1))
+            return false;
+
+        int j = a.jacobi(n);
+
+        if (j == 0)
+            return false;
+
+        BigInt result = a.powerMod(exp, n, mu);
+
+        BigInt jacobiValue;
+
+        if (j == 1)
+            jacobiValue = BigInt(1);
+        else
+            jacobiValue = n - BigInt(1);
+
+        if (result != jacobiValue)
+            return false;
+    }
+
+    return true;
 }
